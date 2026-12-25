@@ -16,7 +16,7 @@ const BUILTINS: &[&str] = &["break", "continue", "if", "then", "elif", "else", "
     "for", "while", "until", "do", "done", "!","cd", "pwd", "exit", "export", "unset", "history",
     "alias", "unalias", "jobs", "fg", "bg"];
 const GREEN: &str = "32";
-const RED: &str = "31";
+const WHITE: &str = "37";
 const YELLOW: &str = "33";
 const BLUE: &str = "34";
 const MAGENTA: &str = "35";
@@ -97,7 +97,7 @@ impl Highlighter for ShellHelper {
                 let color = if command {
                     let known = self.commands.contains(word)
                         || (word.contains('/') && is_executable(word.as_ref()));
-                    Some(if known { GREEN } else { RED })
+                    Some(if known { GREEN } else { WHITE })
                 } else if word.starts_with('$') {
                     Some(CYAN)
                 } else if word.starts_with('-') {
