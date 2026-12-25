@@ -1,0 +1,30 @@
+# Rusty Shell v0.2.1
+
+An experimental Linux shell written in Rust.
+This is an early release and is **not yet POSIX compliant**.
+
+## Highlights
+- Code is split into `shell_core/` (always active) and `optional/` (opt-in)
+- New `module` command to turn optional features on or off
+
+## Core features
+- Pipelines, redirections, `;`, `&&`, `||`, `!`, background jobs
+- `if`, `for`, `while`, `until`, `break`, `continue`
+- Job control: `jobs`, `fg`, `bg`, Ctrl+Z
+- Wildcards (`*`, `?`), aliases, startup file `~/.rustyshellrc`
+- Persistent history and filename completion
+- Login shell support for use with `chsh`
+
+## Optional modules
+All are off by default. Add to `~/.rustyshellrc`:
+
+    module on highlight autosuggestion completion color-prompt
+
+## Known limitations
+- No `$(...)`, `$((...))`, functions, `case`, or positional parameters
+- Compound commands cannot be piped or redirected
+- Variables set with `X=1` are also exported
+- Not recommended as your only login shell yet
+
+## Build
+    cargo build --release
